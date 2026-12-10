@@ -1,8 +1,8 @@
 with bike as (
     select 
         start_station_id,
-        start_station,
-        start_lat,
+        replace(start_station_name, '"', ' ') as start_station_name,
+        replace(start_lat, '"', ' ') as start_lat,
         start_lng
     from
         {{ source('demo', 'bike') }}
